@@ -94,20 +94,44 @@ async function checkSession(){
  document.querySelectorAll(".owner-only").forEach(el=>el.classList.toggle("hidden",profile.role!=="owner"));
  await loadAdmin();
 }
-async function loadAdmin(){
- const {data:s}=await db.from("site_settings").select("*").eq("id",1).single();
- if(s)settings={...defaults,...s};
- $("edit-hero-title").value=settings.hero_title||"";
- $("edit-hero-text").value=settings.hero_text||"";
- $("edit-about").value=settings.about_text||"";
- $("edit-address").value=settings.address||"";
- $("edit-hours").value=settings.hours||"";
- $("edit-discord").value=settings.discord_url||"";
- const {data:m}=await db.from("menu_items").select("*").order("sort_order");
- if(m)menuItems=m;
- renderAdminMenu();
- if(currentRole==="owner")await loadStaff();
- await loadApplications();
+async function loadPublic() {
+  if (!db) {
+    console.error("Supabase er ikke konfigureret.");
+    renderPublic();
+    return;
+  }
+
+  console.log("Forbinder til Supabase...");
+
+  const { data: s, error: settingsError } = await db
+    .from("site_settings")
+    .select("*")
+    .eq("id", 1)
+    .maybeSingle();
+
+  if (settingsError) {
+    console.error("Fejl i site_settings:", settingsError);
+  } else if (s) {
+    settings = { ...defaults, ...s };
+  }
+
+  const { data: m, error: menuError } = await db
+    .from("menu_items")
+    .select("*")
+    .eq("active", true)
+    .order("sort_order");
+
+  if (menuError) {
+    console.error("Fejl i menu_items:", menuError);
+  } else {
+    menuItems = m ?? [];
+  }
+
+  if (!settingsError && !menuError) {
+    console.log("Supabase forbindelse virker!");
+  }
+
+  renderPublic();
 }
 $("save-settings").addEventListener("click",async()=>{
  const patch={hero_title:$("edit-hero-title").value,hero_text:$("edit-hero-text").value,about_text:$("edit-about").value,address:$("edit-address").value,hours:$("edit-hours").value,discord_url:$("edit-discord").value};
