@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#a91616">
+  <meta name="description" content="Rex Diner – god mad, kolde milkshakes og ægte diner-stemning på FiveM.">
+  <title>Rex Diner | FiveM</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="topline">✦ REX DINER · GOD MAD · GOD STEMNING ✦</div>
+  <header class="header">
+    <a class="brand" href="#home"><img src="assets/rex-diner-logo.webp" alt="Rex Diner"><span>REX<small>DINER</small></span></a>
+    <button class="hamburger" id="hamburger" aria-label="Åbn menu">☰</button>
+    <nav id="nav"><a href="#home">Forside</a><a href="#menu">Menukort</a><a href="#about">Om os</a><a href="#visit">Find os</a><a href="#jobs">Karriere</a><a class="navbutton" href="#contact">Kontakt</a></nav>
+  </header>
+  <main>
+    <section class="hero" id="home"><div class="hero-copy"><p class="eyebrow">WELCOME TO THE GOOD SIDE OF TOWN</p><h1 id="hero-title">God mad.<br><em>God stemning.</em></h1><p id="hero-text">Velkommen hos Rex Diner – stedet hvor burgere er saftige, milkshakes er kolde, og der altid er plads til én mere.</p><div class="actions"><a class="btn red" href="#menu">Se menukortet ↗</a><a class="btn outline" href="#visit">Find dineren</a></div><p class="open-note"><i></i> Vi glæder os til at se dig!</p></div><div class="hero-logo"><span class="stamp">FRESH<br><b>· DAILY ·</b></span><img src="assets/rex-diner-logo.webp" alt="Rex Diner logo"></div></section>
+    <div class="ticker">BURGERS　✦　FRIES　✦　MILKSHAKES　✦　GOOD TIMES</div>
+    <section class="section" id="menu"><div class="section-head"><div><p class="eyebrow">MADE WITH LOVE (AND EXTRA CHEESE)</p><h2>Vores <em>menukort</em></h2></div><p>Find din favorit blandt vores diner-klassikere.</p></div><div class="tabs"><button class="active" data-cat="burgers">Burgere</button><button data-cat="sides">Sides</button><button data-cat="drinks">Drikkevarer</button></div><div class="menu-grid" id="menu-items"></div></section>
+    <section class="story" id="about"><div class="story-art"><div class="story-card"><span>★★★★★</span><strong>GOOD FOOD<br>GOOD MOOD</strong><small>THE REX WAY</small></div></div><div class="story-copy"><p class="eyebrow">A LITTLE ABOUT US</p><h2>Mere end bare<br><em>en burgerbar.</em></h2><p id="about-text">Rex Diner er samlingspunktet for byens folk. Kig forbi med vennerne, snup en burger, eller slå dig ned til en hyggelig snak. Hos os handler det om god service, god mad og gode oplevelser.</p><p>Vi glæder os til at byde dig velkommen!</p></div></section>
+    <section class="section visit" id="visit"><div class="section-head"><div><p class="eyebrow">YOU KNOW WHERE TO FIND US</p><h2>Besøg <em>Rex Diner</em></h2></div><p>Vi står klar til at tage imod dig på din næste tur i byen.</p></div><div class="info-grid"><article><b class="info-icon">⌖</b><h3>Placering</h3><p id="address">[Indsæt dinerens adresse]</p></article><article><b class="info-icon">◷</b><h3>Åbningstider</h3><p id="hours">[Indsæt åbningstider]</p></article><article><b class="info-icon">☏</b><h3>Kontakt</h3><p>Spørgsmål, events eller bestillinger?</p><a id="discord-public" class="inline-link" href="#">Find os på Discord ↗</a></article></div></section>
+    <section class="career" id="jobs"><div><p class="eyebrow">JOIN THE REX FAMILY</p><h2>Skal du være en del af <em>holdet?</em></h2><p>Vi er altid interesserede i folk med godt humør og lyst til at give byens gæster en god oplevelse.</p></div><a class="btn cream" href="#contact">Søg job hos os ↗</a></section>
+    <section class="contact section" id="contact"><p class="eyebrow">SAY HELLO</p><h2>Vi ses hos <em>Rex!</em></h2><p>Følg med i nyheder, events og ledige stillinger på vores Discord.</p><a class="btn red" id="discord-cta" href="#">Besøg vores Discord ↗</a></section>
+  </main>
+  <footer><a class="footer-brand" href="#home">REX <span>DINER</span></a><span>© <span id="year"></span> Rex Diner · FiveM Roleplay</span><a href="#admin" id="admin-link">Medarbejderlogin ↗</a></footer>
+
+  <div class="modal hidden" id="auth-modal"><div class="modal-card"><button class="x" data-close="auth-modal">×</button><p class="eyebrow">REX DINER STAFF AREA</p><h2>Medarbejderlogin</h2><p class="muted">Log ind med din godkendte medarbejderkonto.</p><form id="auth-form"><label>E-mail<input type="email" id="auth-email" required autocomplete="email"></label><label>Adgangskode<input type="password" id="auth-password" required minlength="8" autocomplete="current-password"></label><button class="btn red full" type="submit">Log ind</button></form><div class="auth-divider">ELLER</div><button class="btn outline full" id="signup-btn" type="button">Opret medarbejderkonto</button><p class="hint">Nye konti skal godkendes af ejeren, før de kan redigere hjemmesiden.</p><p class="status" id="auth-status" role="status"></p></div></div>
+
+  <div class="admin hidden" id="admin-panel"><aside class="admin-side"><div class="admin-logo">REX <small>ADMIN</small></div><p id="admin-user" class="admin-user"></p><button class="side-tab active" data-panel="content">Hjemmeside & info</button><button class="side-tab" data-panel="menu-admin">Menukort</button><button class="side-tab owner-only" data-panel="staff">Medarbejdere</button><button class="side-tab" data-panel="applications">Jobansøgninger</button><button id="logout" class="logout">Log ud ↗</button><a href="#home" class="back-site">← Til hjemmesiden</a></aside>
+    <section class="admin-main"><div class="admin-top"><div><p class="eyebrow">REX DINER CONTROL ROOM</p><h2 id="panel-title">Hjemmeside & info</h2></div><span class="admin-pill">● Sikker session</span></div>
+      <div class="admin-view" id="panel-content"><div class="admin-card"><h3>Forside og om os</h3><label>Overskrift<input id="edit-hero-title"></label><label>Intro på forsiden<textarea id="edit-hero-text" rows="3"></textarea></label><label>Om Rex Diner<textarea id="edit-about" rows="4"></textarea></label></div><div class="admin-card"><h3>Praktisk information</h3><label>Adresse / placering<input id="edit-address"></label><label>Åbningstider<input id="edit-hours"></label><label>Discord-invitation<input id="edit-discord" type="url" placeholder="https://discord.gg/..."></label><button class="btn red" id="save-settings">Gem ændringer</button><p class="status" id="settings-status"></p></div></div>
+      <div class="admin-view hidden" id="panel-menu-admin"><div class="admin-card"><h3>Tilføj menupunkt</h3><form id="add-menu-form" class="menu-form"><label>Navn<input id="new-name" required></label><label>Kategori<select id="new-category"><option value="burgers">Burgere</option><option value="sides">Sides</option><option value="drinks">Drikkevarer</option></select></label><label>Beskrivelse<input id="new-description"></label><label>Pris<input id="new-price" placeholder="150" required></label><button class="btn red" type="submit">Tilføj produkt</button></form></div><div class="admin-card"><h3>Eksisterende menupunkter</h3><div id="admin-menu-list"></div></div></div>
+      <div class="admin-view hidden" id="panel-staff"><div class="admin-card"><h3>Medarbejderadgang</h3><p class="muted">Godkend nye konti, eller fjern adgangen igen. Kun ejeren kan administrere medarbejdere.</p><div id="staff-list"></div></div></div>
+      <div class="admin-view hidden" id="panel-applications"><div class="admin-card"><h3>Jobansøgninger</h3><p class="muted">Ansøgninger indsendt via hjemmesiden vises her.</p><div id="applications-list"></div></div></div>
+    </section>
+  </div>
+  <div class="toast hidden" id="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body></html>
