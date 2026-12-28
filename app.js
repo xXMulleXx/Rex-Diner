@@ -4,8 +4,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
   INDSÆT DINE SUPABASE-OPLYSNINGER HER.
   Find dem i Supabase: Project Settings -> API.
 */
-const SUPABASE_URL = "INDSÆT_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "INDSÆT_SUPABASE_ANON_KEY";
+const SUPABASE_URL = "sb_publishable_3lt9n7CChduphJtsZLgmTw_zTv2QEMF";
+const SUPABASE_ANON_KEY = "sb_secret_5B9_fYXRc7aZOq7Sls3mSA_cGnk-CKL";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_ANON_KEY.startsWith("INDSÆT_");
 const db = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
