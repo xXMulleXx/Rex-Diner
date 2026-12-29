@@ -5,7 +5,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
   Find dem i Supabase: Project Settings -> API.
 */
 const SUPABASE_URL = "https://zvexrodbyzfrmmozedzi.supabase.co";
-const SUPABASE_ANON_KEY = "th("INDSÆT_eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp2ZXhyb2RieXpmcm1tb3plZHppIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0NTIxMzAsImV4cCI6MjExNDAyODEzMH0.2F2Z5jDzhzP6vnWs72Bj0c42CWw_kSS1KK9N5f2nBXM";
+const SUPABASE_ANON_KEY = "sb_publishable_3lt9n7CChduphJtsZLgmTw_zTv2QEMF";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_ANON_KEY.startsWith("INDSÆT_");
 const db = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
